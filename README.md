@@ -28,3 +28,11 @@ The default mode calls [Token Data by Token Address](https://docs.coingecko.com/
 The code requests finalized [getTokenSupply](https://solana.com/developers/docs/rpc/http/gettokensupply) data from the public mainnet endpoint. The response slot and retrieval times accompany the supply figures. The two reads have no common slot, so a difference can reflect update timing or supply definitions. It cannot determine circulating supply or explain why the sources differ.
 
 The report was started on December 1, 2026 for the Long Tail analytics track. The live examples exercise the CoinGecko API through MCP. Contest submission is outstanding.
+
+## Demo and screenshots
+
+Watch the [65-second walkthrough](https://defcron.github.io/solana-supply-evidence/demo/) for a live comparison, a reproducible command and the offline precision fixture.
+
+![Overview with three live mint comparisons and links to their evidence](docs/demo/overview.png)
+
+![USDC report showing both source readings, retrieval times and the finalized slot](docs/demo/report.png)
