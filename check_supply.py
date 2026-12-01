@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 
 
 SOLANA_RPC = "https://api.mainnet-beta.solana.com"
+COINGECKO_MCP = "https://mcp.api.coingecko.com/mcp"
 MINT_PATTERN = re.compile(r"[1-9A-HJ-NP-Za-km-z]{32,44}")
 
 
@@ -37,6 +38,69 @@ def get_index(mint, geckoterminal):
         headers = {"x-cg-pro-api-key": key}
     response, observed_at = get_json(Request(f"{host}/{path}", headers=headers))
     return {"source": source, "retrieved_at": observed_at, "response": response}
+
+
+def mcp_events(response):
+    data = []
+    for raw_line in response:
+        line = raw_line.decode().rstrip("\r\n")
+        if not line and data:
+            yield json.loads("\n".join(data))
+            data.clear()
+        elif line.startswith("data:"):
+            data.append(line[5:].lstrip(" "))
+
+
+def mcp_post(headers, message):
+    request = Request(COINGECKO_MCP, data=json.dumps(message).encode(), headers=headers)
+    with urlopen(request, timeout=20) as response:
+        session = response.headers.get("Mcp-Session-Id")
+        if "id" not in message:
+            return None, session
+        replies = ([json.load(response)] if response.headers.get_content_type() == "application/json"
+                   else mcp_events(response))
+        for reply in replies:
+            if reply.get("id") == message["id"]:
+                if "error" in reply:
+                    raise ValueError(f"CoinGecko MCP returned RPC error {reply['error'].get('code')}")
+                return reply["result"], session
+    raise ValueError("CoinGecko MCP did not return a matching response")
+
+
+def get_mcp_index(mint):
+    headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+               "User-Agent": "SolanaSupplyEvidence/1.0"}
+    initialized, session = mcp_post(headers, {
+        "jsonrpc": "2.0", "id": 1, "method": "initialize",
+        "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                   "clientInfo": {"name": "solana-supply-evidence", "version": "1.0.0"}},
+    })
+    headers["MCP-Protocol-Version"] = initialized["protocolVersion"]
+    if session:
+        headers["Mcp-Session-Id"] = session
+    mcp_post(headers, {"jsonrpc": "2.0", "method": "notifications/initialized"})
+    code = (
+        "async function run(client) {"
+        f" const {{ data }} = await client.onchain.networks.tokens.getAddress({json.dumps(mint)},"
+        " { network: 'solana' });"
+        " const { address, symbol, total_supply, decimals, price_usd, market_cap_usd } = data.attributes;"
+        " return { data: { attributes: { address, symbol, total_supply, decimals, price_usd, market_cap_usd } } };"
+        " }"
+    )
+    result, _ = mcp_post(headers, {
+        "jsonrpc": "2.0", "id": 2, "method": "tools/call",
+        "params": {"name": "execute", "arguments": {
+            "code": code, "intent": "Read indexed Solana token supply by mint",
+        }},
+    })
+    if result.get("isError"):
+        raise ValueError("CoinGecko MCP could not fetch the token")
+    content = next((entry["text"] for entry in result["content"] if entry["type"] == "text"), None)
+    if content is None:
+        raise ValueError("CoinGecko MCP returned no token data")
+    return {"source": "CoinGecko API via public MCP",
+            "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "response": json.loads(content)["result"]}
 
 
 def get_rpc(mint):
@@ -108,6 +172,8 @@ def write_html(report, output):
         item = report[field]
         return escape(str(item)) if item is not None else "Unavailable"
 
+    attribution = ('<p><a href="https://www.coingecko.com/en/api">Data by CoinGecko API</a></p>'
+                   if report["index_source"].startswith("CoinGecko API") else "")
     output.write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -150,6 +216,7 @@ def write_html(report, output):
     <dt>Reported market cap in USD</dt><dd>{value("indexed_market_cap_usd")}</dd>
   </dl>
   <p>The index and Solana RPC are read independently. A difference can reflect update timing or supply definitions. These readings do not establish circulating supply.</p>
+  {attribution}
   <p>Data sources: <a href="https://www.coingecko.com/">CoinGecko</a>,
   <a href="https://www.geckoterminal.com/">GeckoTerminal</a>, and
   <a href="https://solana.com/developers/docs/rpc/http/gettokensupply">Solana RPC</a>. See the table for the index used in this report.</p>
@@ -163,6 +230,7 @@ def main():
     parser.add_argument("mint", help="Case-sensitive Solana mint address")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--geckoterminal", action="store_true", help="Use the public GeckoTerminal API")
+    mode.add_argument("--coingecko-mcp", action="store_true", help="Use the keyless CoinGecko MCP server")
     mode.add_argument("--fixture", type=Path, help="Replay an explicitly labeled synthetic fixture")
     parser.add_argument("--html", type=Path, help="Also save a browser-viewable report")
     args = parser.parse_args()
@@ -175,7 +243,8 @@ def main():
             result["mode"] = "synthetic fixture"
         else:
             with ThreadPoolExecutor(max_workers=2) as pool:
-                index = pool.submit(get_index, args.mint, args.geckoterminal)
+                index = (pool.submit(get_mcp_index, args.mint) if args.coingecko_mcp
+                         else pool.submit(get_index, args.mint, args.geckoterminal))
                 rpc = pool.submit(get_rpc, args.mint)
                 result = compare(args.mint, index.result(), rpc.result())
             result["mode"] = "live"

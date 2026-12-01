@@ -1,0 +1,17 @@
+{
+  "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+  "symbol": "JUP",
+  "decimals": 6,
+  "index_source": "CoinGecko API via public MCP",
+  "index_retrieved_at": "2026-12-01T18:22:14+00:00",
+  "indexed_supply_tokens": "6861485401.356311",
+  "indexed_price_usd": "0.2478940781",
+  "indexed_market_cap_usd": "822851968.956648",
+  "solana_commitment": "finalized",
+  "solana_slot": 476264785,
+  "solana_retrieved_at": "2026-12-01T18:22:14+00:00",
+  "solana_supply_tokens": "6861485401.356311",
+  "index_minus_solana_tokens": "0.000000",
+  "supply_comparison": "match",
+  "mode": "live"
+}

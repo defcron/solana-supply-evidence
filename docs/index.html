@@ -24,16 +24,17 @@
   <h1>Solana token supply comparison</h1>
   <p>Compare a token index's reported supply with the same Solana mint's finalized supply. Each report preserves the exact figures, retrieval times, and Solana slot.</p>
   <h2>Live observations</h2>
-  <p>GeckoTerminal public API and finalized Solana RPC, captured on December 1, 2026 at 18:15 UTC.</p>
+  <p>Public CoinGecko MCP and finalized Solana RPC, captured on December 1, 2026 at 18:22 UTC. <a href="https://www.coingecko.com/en/api">Data by CoinGecko API</a></p>
   <table>
     <thead><tr><th scope="col">Mint</th><th scope="col">Index minus Solana</th><th scope="col">Evidence</th></tr></thead>
     <tbody>
-      <tr><th scope="row">USDC</th><td class="amount">42,642,803.894824</td><td><a href="observations/usdc-20261201-1815z.html">Report</a> · <a href="observations/usdc-20261201-1815z.json">JSON</a></td></tr>
-      <tr><th scope="row">JUP</th><td class="amount">0.000000</td><td><a href="observations/jup-20261201-1815z.html">Report</a> · <a href="observations/jup-20261201-1815z.json">JSON</a></td></tr>
-      <tr><th scope="row">Bonk</th><td class="amount">0.00004</td><td><a href="observations/bonk-20261201-1815z.html">Report</a> · <a href="observations/bonk-20261201-1815z.json">JSON</a></td></tr>
+      <tr><th scope="row">USDC</th><td class="amount">42,893,822.891423</td><td><a href="observations/usdc-20261201-1822z.html">Report</a> · <a href="observations/usdc-20261201-1822z.json">JSON</a></td></tr>
+      <tr><th scope="row">JUP</th><td class="amount">0.000000</td><td><a href="observations/jup-20261201-1822z.html">Report</a> · <a href="observations/jup-20261201-1822z.json">JSON</a></td></tr>
+      <tr><th scope="row">Bonk</th><td class="amount">0.00004</td><td><a href="observations/bonk-20261201-1822z.html">Report</a> · <a href="observations/bonk-20261201-1822z.json">JSON</a></td></tr>
     </tbody>
   </table>
   <p>The sources are read independently. Their retrieval times record when this tool received responses. The index may reflect an earlier update or a different supply definition.</p>
+  <p>Earlier GeckoTerminal observations at 18:15 UTC. <a href="observations/usdc-20261201-1815z.html">USDC</a> · <a href="observations/jup-20261201-1815z.html">JUP</a> · <a href="observations/bonk-20261201-1815z.html">Bonk</a></p>
   <p><a href="observations/usdc-20261201-1609z.html">Earlier USDC observation, 16:09 UTC</a></p>
   <h2>Reproduce the comparison</h2>
   <p>Run the Python report for a mint of your choice, or inspect the offline example that preserves a one-base-unit discrepancy beyond JavaScript’s safe integer range.</p>

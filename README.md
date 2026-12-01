@@ -8,7 +8,7 @@ Use Python 3.9 or newer. No packages, wallet or token transfers are required.
 
 ```sh
 python3 check_supply.py 11111111111111111111111111111111 --fixture synthetic.json
-python3 check_supply.py EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v --geckoterminal --html report.html
+python3 check_supply.py EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v --coingecko-mcp --html report.html
 # Once COINGECKO_API_KEY is set in your environment, use:
 python3 check_supply.py EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
 ```
@@ -21,10 +21,10 @@ The [published observations](https://defcron.github.io/solana-supply-evidence/) 
 
 ## How CoinGecko API is used
 
-The default mode calls [Token Data by Token Address](https://docs.coingecko.com/reference/token-data-contract-address) on the `solana` network. It reads the provider's total supply, decimals, USD price and reported market cap. The optional public GeckoTerminal mode names that source in the output. It provides a way to try the workflow while CoinGecko credentials are unavailable.
+The default mode calls [Token Data by Token Address](https://docs.coingecko.com/reference/token-data-contract-address) on the `solana` network with a Pro key. The `--coingecko-mcp` mode calls the same API method through [CoinGecko's keyless MCP server](https://docs.coingecko.com/ai-integration/mcp-server) and uses its shared rate limit. Both read total supply, decimals, USD price and reported market cap. The optional `--geckoterminal` mode identifies GeckoTerminal as the source in its output.
 
 ## How Solana is used
 
 The code requests finalized [getTokenSupply](https://solana.com/developers/docs/rpc/http/gettokensupply) data from the public mainnet endpoint. The response slot and retrieval times accompany the supply figures. The two reads have no common slot, so a difference can reflect update timing or supply definitions. It cannot determine circulating supply or explain why the sources differ.
 
-The report was started on December 1, 2026 for the Long Tail analytics track. A CoinGecko Analyst run and contest submission are outstanding.
+The report was started on December 1, 2026 for the Long Tail analytics track. The live examples exercise the CoinGecko API through MCP. Contest submission is outstanding.
