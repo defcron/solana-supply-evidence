@@ -1,0 +1,17 @@
+{
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "symbol": "Bonk",
+  "decimals": 5,
+  "index_source": "GeckoTerminal public API",
+  "index_retrieved_at": "2026-12-01T18:15:30+00:00",
+  "indexed_supply_tokens": "87994264489671.43080",
+  "indexed_price_usd": "0.00000217873542",
+  "indexed_market_cap_usd": "191716220.80956",
+  "solana_commitment": "finalized",
+  "solana_slot": 476262907,
+  "solana_retrieved_at": "2026-12-01T18:15:30+00:00",
+  "solana_supply_tokens": "87994264489671.43076",
+  "index_minus_solana_tokens": "0.00004",
+  "supply_comparison": "different",
+  "mode": "live"
+}

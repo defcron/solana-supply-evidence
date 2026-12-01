@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana token supply comparison</title>
+<style>
+  body { color: #202b39; background: #f7f8fa; font: 1rem/1.55 system-ui, sans-serif; margin: 0; }
+  main { max-width: 54rem; margin: 0 auto; padding: 2rem clamp(1rem, 5vw, 3rem); }
+  h1, h2 { line-height: 1.2; }
+  h2 { margin-top: 2rem; }
+  code, .amount { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; background: white; }
+  th, td { border-bottom: 1px solid #ccd3dc; text-align: left; padding: .7rem; }
+  thead { background: #e9eef7; }
+  dt { font-weight: 650; }
+  dd { margin: 0 0 .55rem; }
+  a { color: #143f91; }
+  @media (max-width: 34rem) {
+    table { table-layout: fixed; }
+    th, td { padding: .4rem; overflow-wrap: anywhere; }
+  }
+</style>
+<main>
+  <h1>Solana token supply comparison</h1>
+  <p>USDC <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code></p>
+  <p>Report mode: live. Supply comparison: <strong>different</strong>.</p>
+  <table>
+    <thead><tr><th scope="col">Source</th><th scope="col">Supply in tokens</th><th scope="col">Retrieved at</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">GeckoTerminal public API</th><td class="amount">8462274173.061125</td><td>2026-12-01T16:09:07+00:00</td></tr>
+      <tr><th scope="row">Finalized Solana RPC</th><td class="amount">8459876765.056583</td><td>2026-12-01T16:09:07+00:00</td></tr>
+      <tr><th scope="row">Index minus Solana</th><td class="amount">2397408.004542</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <h2>Source details</h2>
+  <dl>
+    <dt>Solana slot</dt><dd>476227612</dd>
+    <dt>Mint decimals</dt><dd>6</dd>
+    <dt>Indexed price in USD</dt><dd>0.9969759307</dd>
+    <dt>Reported market cap in USD</dt><dd>68851251110.8567</dd>
+  </dl>
+  <p>The index and Solana RPC are read independently. A difference can reflect update timing or supply definitions. These readings do not establish circulating supply.</p>
+  <p>Data sources: <a href="https://www.coingecko.com/">CoinGecko</a>,
+  <a href="https://www.geckoterminal.com/">GeckoTerminal</a>, and
+  <a href="https://solana.com/developers/docs/rpc/http/gettokensupply">Solana RPC</a>. See the table for the index used in this report.</p>
+</main>
+</html>

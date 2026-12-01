@@ -15,6 +15,8 @@ python3 check_supply.py EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
 
 The synthetic example shows a one-base-unit difference at a supply higher than JavaScript's safe integer range. Its null timestamps and slot deliberately represent no live observations. The public GeckoTerminal mode and finalized Solana RPC produced a live comparison on December 1, 2026. The CoinGecko Pro mode requires a key.
 
+The [published observations](https://defcron.github.io/solana-supply-evidence/) include HTML and JSON from the same run for USDC, JUP and Bonk. The three observations show a large difference, an exact match and a four-base-unit difference respectively. The reports preserve the original measurements so they can be cited after the source figures change.
+
 `--html` also writes a self-contained report. Open it in any browser to read the numbers and their sources. It displays the reading captured by the command and does not fetch new values when you open it.
 
 ## How CoinGecko API is used

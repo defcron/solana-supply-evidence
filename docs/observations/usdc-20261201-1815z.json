@@ -1,0 +1,17 @@
+{
+  "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "symbol": "USDC",
+  "decimals": 6,
+  "index_source": "GeckoTerminal public API",
+  "index_retrieved_at": "2026-12-01T18:15:29+00:00",
+  "indexed_supply_tokens": "8354887897.482348",
+  "indexed_price_usd": "0.9985884523",
+  "indexed_market_cap_usd": "68992152332.8649",
+  "solana_commitment": "finalized",
+  "solana_slot": 476262906,
+  "solana_retrieved_at": "2026-12-01T18:15:30+00:00",
+  "solana_supply_tokens": "8312245093.587524",
+  "index_minus_solana_tokens": "42642803.894824",
+  "supply_comparison": "different",
+  "mode": "live"
+}
