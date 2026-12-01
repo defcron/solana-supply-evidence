@@ -1,0 +1,27 @@
+{
+  "index": {
+    "source": "Synthetic index fixture",
+    "retrieved_at": null,
+    "response": {
+      "data": {
+        "attributes": {
+          "address": "11111111111111111111111111111111",
+          "symbol": "SYNTHETIC",
+          "decimals": 6,
+          "total_supply": "9007199254740993.0",
+          "price_usd": null,
+          "market_cap_usd": null
+        }
+      }
+    }
+  },
+  "rpc": {
+    "retrieved_at": null,
+    "response": {
+      "result": {
+        "context": {"slot": null},
+        "value": {"amount": "9007199254740992", "decimals": 6}
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Solana token supply comparison
+
+This report is for someone writing an analysis that cites a Solana token's supply. It compares the token-data index and Solana's finalized mint supply by exact mint address and integer base units. It keeps the index's price and market-cap fields beside their source instead of substituting a market cap calculated from supply.
+
+## Run the report
+
+Use Python 3.9 or newer. No packages, wallet or token transfers are required.
+
+```sh
+python3 check_supply.py 11111111111111111111111111111111 --fixture synthetic.json
+python3 check_supply.py EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v --geckoterminal --html report.html
+# Once COINGECKO_API_KEY is set in your environment, use:
+python3 check_supply.py EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+```
+
+The synthetic example shows a one-base-unit difference at a supply higher than JavaScript's safe integer range. Its null timestamps and slot deliberately represent no live observations. The public GeckoTerminal mode and finalized Solana RPC produced a live comparison on December 1, 2026. The CoinGecko Pro mode requires a key.
+
+`--html` also writes a self-contained report. Open it in any browser to read the numbers and their sources. It displays the reading captured by the command and does not fetch new values when you open it.
+
+## How CoinGecko API is used
+
+The default mode calls [Token Data by Token Address](https://docs.coingecko.com/reference/token-data-contract-address) on the `solana` network. It reads the provider's total supply, decimals, USD price and reported market cap. The optional public GeckoTerminal mode names that source in the output. It provides a way to try the workflow while CoinGecko credentials are unavailable.
+
+## How Solana is used
+
+The code requests finalized [getTokenSupply](https://solana.com/developers/docs/rpc/http/gettokensupply) data from the public mainnet endpoint. The response slot and retrieval times accompany the supply figures. The two reads have no common slot, so a difference can reflect update timing or supply definitions. It cannot determine circulating supply or explain why the sources differ.
+
+The report was started on December 1, 2026 for the Long Tail analytics track. A CoinGecko Analyst run and contest submission are outstanding.
